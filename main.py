@@ -39,7 +39,9 @@ async def run():
 
             # List available tools
             tools = await session.list_tools()
-            for tool in tools.tools: print(tool.name)
+            for tool in tools.tools:
+                print(tool.name)
+                    print(tool.name)
 
             # Format tools for Azure OpenAI
             available_tools = [{
@@ -74,11 +76,11 @@ async def run():
                                 function_args = json.loads(tool_call.function.arguments)
                                 result = await session.call_tool(tool_call.function.name, function_args)
 
-                                # Add the tool response to the messages
-                                messages.append({
                                     "tool_call_id": tool_call.id,
                                     "role": "tool",
                                     "name": tool_call.function.name,
+                                    "content": getattr(result, "content", str(result)),
+                                })
                                     "content": result.content,
                                 })
                     else:
@@ -95,7 +97,6 @@ async def run():
                 except Exception as e:
                     logger.error(f"Error in conversation loop: {e}")
                     print(f"An error occurred: {e}")
-
-if __name__ == "__main__":
+    asyncio.run(run())__":
     import asyncio
     asyncio.run(run())
